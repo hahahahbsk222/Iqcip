@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IQC iPhone</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      /* Latar hitam gradasi (sudah kamu minta sebelumnya) */
+      background: linear-gradient(135deg, #000000 0%, #0f0f0f 50%, #1a1a1a 100%);
+      color: #e6e6e6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Container utama */
+    .container {
+      width: 100%;
+      max-width: 400px;
+    }
+    
+    /* Kartu utama - UBAH: bukan putih lagi, tapi abu-hitam lembut */
+    .card {
+      background: linear-gradient(180deg, #171717 0%, #202020 100%);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .app-icon {
+      width: 50px;
+      height: 50px;
+      background: #2e7d32;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 20px;
+      color: white;
+    }
+    
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #f2f2f2;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: #bdbdbd;
+      font-weight: 400;
+    }
+    
+    /* Form inputs */
+    .input-group {
+      margin-bottom: 20px;
+    }
+    
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #d0d0d0;
+      margin-bottom: 8px;
+      padding-left: 5px;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: #151515; /* gelap tapi tidak pekat */
+      border: 1px solid rgba(255,255,255,0.04); /* subtle border */
+      border-radius: 8px;
+      color: #eaeaea;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: rgba(46, 125, 50, 0.9); /* hijau fokus */
+      background: #171717;
+      box-shadow: 0 0 0 4px rgba(46,125,50,0.06);
+    }
+    
+    .input-field::placeholder {
+      color: #9a9a9a;
+    }
+    
+    /* Tombol */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+    }
+    
+    .btn:hover {
+      background: #276b2b;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    /* Loading state */
+    .loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(46,125,50,0.18);
+      border-top: 3px solid #2e7d32;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      font-size: 14px;
+      color: #bdbdbd;
+    }
+    
+    /* Result state */
+    .result {
+      display: none;
+      text-align: center;
+    }
+    
+    .result-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #f2f2f2;
+    }
+    
+    .result-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: #0f0f0f;
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(46,125,50,0.9);
+      color: #2e7d32;
+      margin-top: 5px;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(46,125,50,0.06);
+    }
+    
+    /* Animasi halus */
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Container utama -->
+  <div class="container">
+    <div class="card fade-in" id="mainCard">
+      <!-- Header -->
+      <div class="header">
+        <div class="app-icon">
+          <img src="https://files.catbox.moe/anbiei.jpg" alt="😹" style="width:100%;height:100%;border-radius:12px;object-fit:cover;">
+        </div>
+        <h1 class="title">IQC iPhone</h1>
+        <p class="subtitle">Iqc By Ekzi</p>
+      </div>
+      
+      <!-- Form input -->
+      <div class="input-group">
+        <label class="input-label">Waktu</label>
+        <input type="text" id="time" class="input-field" placeholder="18:30" />
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Baterai (%)</label>
+        <input type="number" id="battery" class="input-field" placeholder="75" min="0" max="100" />
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Operator</label>
+        <input type="text" id="carrier" class="input-field" placeholder="Telkomsel" />
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Pesan</label>
+        <input type="text" id="message" class="input-field" placeholder="Massukan text" />
+      </div>
+      
+      <button class="btn" onclick="generateImage()">Buat Gambar</button>
+    </div>
+    
+    <!-- Loading state -->
+    <div class="card loading" id="loadingCard">
+      <div class="spinner"></div>
+      <p class="loading-text">Membuat gambar...</p>
+    </div>
+    
+    <!-- Result state -->
+    <div class="card result" id="resultCard">
+      <h2 class="result-title">Gambar Siap!</h2>
+      <img id="resultImage" class="result-image" src="" alt="Hasil" />
+      <a id="downloadLink" download="iqc-iphone.jpg">
+        <button class="btn">Download</button>
+      </a>
+      <button class="btn btn-secondary" onclick="resetForm()">Buat Lagi</button>
+    </div>
+  </div>
+
+  <script>
+    // Tampilkan state tertentu
+    function showState(state) {
+      document.getElementById('mainCard').style.display = state === 'main' ? 'block' : 'none';
+      document.getElementById('loadingCard').style.display = state === 'loading' ? 'flex' : 'none';
+      document.getElementById('resultCard').style.display = state === 'result' ? 'block' : 'none';
+    }
+    
+    // Generate gambar
+    function generateImage() {
+      const time = document.getElementById('time').value.trim();
+      const battery = document.getElementById('battery').value.trim();
+      const carrier = document.getElementById('carrier').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      if (!time || !battery || !carrier || !message) {
+        alert('Harap lengkapi semua field!');
+        return;
+      }
+      
+      showState('loading');
+      
+      const url = `https://brat.siputzx.my.id/iphone-quoted?time=${encodeURIComponent(time)}&batteryPercentage=${battery}&carrierName=${encodeURIComponent(carrier)}&messageText=${encodeURIComponent(message)}&emojiStyle=apple`;
+      
+      const resultImage = document.getElementById('resultImage');
+      const downloadLink = document.getElementById('downloadLink');
+      
+      resultImage.src = url;
+      resultImage.onload = () => {
+        downloadLink.href = url;
+        showState('result');
+      };
+      
+      resultImage.onerror = () => {
+        alert('Gagal membuat gambar. Coba lagi.');
+        showState('main');
+      };
+    }
+    
+    // Reset form
+    function resetForm() {
+      document.getElementById('time').value = '';
+      document.getElementById('battery').value = '';
+      document.getElementById('carrier').value = '';
+      document.getElementById('message').value = '';
+      showState('main');
+    }
+    
+    // Support Enter key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' && document.getElementById('mainCard').style.display !== 'none') {
+        generateImage();
+      }
+    });
+    
+    // Initialize
+    showState('main');
+  </script>
+</body>
+</html>
